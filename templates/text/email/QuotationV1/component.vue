@@ -48,8 +48,7 @@ const formatDate = (val: string | Date) => (val ? new Date(val).toLocaleDateStri
 
             <Section class="mb-6">
               <Text class="m-0 text-base text-gray-700 mb-2">
-                Hello <strong>{{ recipientName }}</strong
-                >,
+                Hello <strong>{{ recipientName }}</strong>,
               </Text>
 
               <template v-if="!isSigned">

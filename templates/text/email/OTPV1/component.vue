@@ -51,8 +51,7 @@ defineProps<{
 
             <Section class="mb-6">
               <Text class="m-0 text-sm text-gray-600 mb-4">
-                Please enter this code to complete your login. This code will expire in <strong>{{ expiresIn }}</strong
-                >.
+                Please enter this code to complete your login. This code will expire in <strong>{{ expiresIn }}</strong>.
               </Text>
             </Section>
 
@@ -63,8 +62,7 @@ defineProps<{
                 If you didn't attempt to log in, someone else may have entered your email address by mistake. You can safely ignore this email.
               </Text>
               <Text class="m-0 text-xs text-gray-400 mt-4">
-                &copy; {{ new Date().getFullYear() }} <a :href="organizationWebsite" class="text-gray-400 hover:text-gray-600 no-underline">{{ organizationName }}</a
-                >.
+                &copy; {{ new Date().getFullYear() }} <a :href="organizationWebsite" class="text-gray-400 hover:text-gray-600 no-underline">{{ organizationName }}</a>.
               </Text>
             </Section>
           </Section>

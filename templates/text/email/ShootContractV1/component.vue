@@ -96,8 +96,7 @@ const formatDate = (val: string | Date) => (val ? new Date(val).toLocaleDateStri
             <Section class="text-center">
               <Text class="m-0 text-xs text-gray-500 leading-relaxed mb-2"> If you have any questions regarding the terms of this contract, please reply directly to this email. </Text>
               <Text class="m-0 text-xs text-gray-400 mt-4">
-                &copy; {{ new Date().getFullYear() }} <a :href="organizationWebsite" class="underline text-gray-400 hover:text-gray-600">{{ organizationName }}</a
-                >. All rights reserved.
+                &copy; {{ new Date().getFullYear() }} <a :href="organizationWebsite" class="underline text-gray-400 hover:text-gray-600">{{ organizationName }}</a>. All rights reserved.
               </Text>
             </Section>
           </Section>

@@ -85,8 +85,7 @@ const formatDate = (val: string | Date) => (val ? new Date(val).toLocaleDateStri
                 If you have any trouble accessing these files or need further revisions as per your contract, please reply to this email
               </Text>
               <Text class="m-0 text-xs text-gray-400 mt-4">
-                &copy; {{ new Date().getFullYear() }} <a :href="organizationWebsite" class="underline text-gray-400 hover:text-gray-600">{{ organizationName }}</a
-                >. All rights reserved.
+                &copy; {{ new Date().getFullYear() }} <a :href="organizationWebsite" class="underline text-gray-400 hover:text-gray-600">{{ organizationName }}</a>. All rights reserved.
               </Text>
             </Section>
           </Section>

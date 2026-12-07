@@ -50,8 +50,7 @@ const formatDate = (val: string | Date) => (val ? new Date(val).toLocaleDateStri
 
             <Section class="mb-6">
               <Text class="m-0 text-base text-gray-700 mb-2">
-                Hello <strong>{{ recipientName }}</strong
-                >,
+                Hello <strong>{{ recipientName }}</strong>,
               </Text>
 
               <template v-if="paymentStatus === 'PAID'">
@@ -68,8 +67,7 @@ const formatDate = (val: string | Date) => (val ? new Date(val).toLocaleDateStri
 
               <template v-else>
                 <Text class="m-0 text-sm text-gray-600 leading-relaxed">
-                  Please find attached the invoice for the deliverables regarding <strong>{{ projectName }}</strong
-                  >.
+                  Please find attached the invoice for the deliverables regarding <strong>{{ projectName }}</strong>.
                 </Text>
               </template>
 
