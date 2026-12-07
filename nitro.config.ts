@@ -40,7 +40,7 @@ export default defineConfig({
       microsoftClientSecret: process.env.NITRO_MCONNECT_PRIVATE_MICROSOFT_CLIENT_SECRET || '',
     },
   },
-  storage: {
+  kv: {
     fs: {
       driver: 'fs',
       base: './static',

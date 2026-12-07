@@ -2,7 +2,7 @@ import { useRuntimeConfig } from 'nitro/runtime-config'
 import { useStorage } from 'nitro/storage'
 import { defineTask } from 'nitro/task'
 import pThrottle from 'p-throttle'
-import pRetry, { AbortError } from 'p-retry'
+import pRetry from 'p-retry'
 
 import notion from '#server/utils/notion.ts'
 import notionQueryDb from '#server/utils/notion-query-db.ts'
@@ -16,10 +16,8 @@ const throttle = pThrottle({
 export const throttledNotion = throttle((task: () => Promise) =>
   pRetry(task, {
     retries: 4,
-    onFailedAttempt: (error: any) => {
-      const isRateLimited = error?.status === 429 || error?.code === 'rate_limited'
-      if (!isRateLimited) throw new AbortError(error)
-    },
+    // Only rate-limit errors are worth retrying; anything else fails fast.
+    shouldRetry: ({ error }: { error: any }) => error?.status === 429 || error?.code === 'rate_limited',
   })
 ) as (task: () => Promise) => Promise
 
