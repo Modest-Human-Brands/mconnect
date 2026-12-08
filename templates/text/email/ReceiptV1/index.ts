@@ -1,7 +1,7 @@
 import Component from './component.vue'
 import registerTemplate from '#server/utils/template-registry-email.ts'
 import { z } from 'zod'
-import { $fetch } from 'ofetch'
+import http from '#server/utils/http.ts'
 
 export const receiptEmailSchema = z.object({
   recipient: z.object({
@@ -278,7 +278,7 @@ registerTemplate({
     if (!rawData?.receiptUrl || rawData.receiptUrl === '#') return []
 
     try {
-      const fileBuffer = await $fetch(rawData.receiptUrl, {
+      const fileBuffer = await http(rawData.receiptUrl, {
         responseType: 'arrayBuffer',
       })
 

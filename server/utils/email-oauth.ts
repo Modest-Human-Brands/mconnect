@@ -1,6 +1,6 @@
 import { HTTPError } from 'nitro/h3'
 import { useRuntimeConfig } from 'nitro/runtime-config'
-import { $fetch } from 'ofetch'
+import http from '#server/utils/http.ts'
 
 import { patchEmailAccount, type EmailAccount, type EmailOAuthTokens } from '#server/utils/email-accounts.ts'
 
@@ -38,7 +38,7 @@ export const oauthProviders: Record<OAuthProvider, ProviderDefinition> = {
     smtp: { host: 'smtp.gmail.com', port: 465 },
     credentials: () => credentialsFor('google'),
     fetchAddress: async (accessToken) => {
-      const info = await $fetch<{ email: string }>('https://openidconnect.googleapis.com/v1/userinfo', { headers: { Authorization: `Bearer ${accessToken}` } })
+      const info = await http<{ email: string }>('https://openidconnect.googleapis.com/v1/userinfo', { headers: { Authorization: `Bearer ${accessToken}` } })
       return info.email
     },
   },
@@ -93,7 +93,7 @@ async function requestToken(provider: OAuthProvider, grant: Record<string, strin
   const def = oauthProviders[provider]
   const { clientId, clientSecret } = def.credentials()
   try {
-    return await $fetch<TokenResponse>(def.tokenUrl, {
+    return await http<TokenResponse>(def.tokenUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ client_id: clientId, client_secret: clientSecret, ...grant }).toString(),

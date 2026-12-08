@@ -2,7 +2,7 @@ import { defineEventHandler, getQuery, HTTPError } from 'nitro/h3'
 import { useRuntimeConfig } from 'nitro/runtime-config'
 import { SipClient, WebhookReceiver } from 'livekit-server-sdk'
 import { loadConfig } from 'c12'
-import { $fetch } from 'ofetch'
+import http from '#server/utils/http.ts'
 
 import { assertOrgSlug } from '#server/utils/email-accounts.ts'
 import apiKeyHeaders from '#server/utils/api-key.ts'
@@ -56,7 +56,7 @@ export default defineEventHandler(async (event) => {
 
         console.log(`[Routing Engine]: ${direction} call detected from ${rest[0]}. Upserting contact...`)
 
-        const { contactId } = await $fetch<{
+        const { contactId } = await http<{
           contactId: string
           status: string
         }>('/api/contacts', {

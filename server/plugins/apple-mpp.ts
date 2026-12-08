@@ -1,4 +1,5 @@
 import { definePlugin } from 'nitro'
+import http from '#server/utils/http.ts'
 
 export const appleMppCidrs: string[] = []
 
@@ -6,10 +7,7 @@ const APPLE_MPP_CSV_URL = 'https://mask-api.icloud.com/egress-ip-ranges.csv'
 
 async function fetchAppleIps() {
   try {
-    const response = await fetch(APPLE_MPP_CSV_URL)
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-
-    const csvText = await response.text()
+    const csvText = await http(APPLE_MPP_CSV_URL, { responseType: 'text', timeout: 30_000 })
 
     const lines = csvText.split('\n')
     const parsedCidrs: string[] = []

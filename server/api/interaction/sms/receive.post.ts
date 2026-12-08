@@ -1,7 +1,7 @@
 import { useRuntimeConfig } from 'nitro/runtime-config'
 import { defineEventHandler, HTTPError, readValidatedBody } from 'nitro/h3'
 import { z } from 'zod'
-import { $fetch } from 'ofetch'
+import http from '#server/utils/http.ts'
 import apiKeyHeaders from '#server/utils/api-key.ts'
 import resolveOrgSlug from '#server/utils/resolve-org-slug.ts'
 import notion from '#server/utils/notion.ts'
@@ -20,7 +20,7 @@ export default defineEventHandler(async (event) => {
     const config = useRuntimeConfig()
     const notionDbId = JSON.parse(config.private.notionDbId) as any
 
-    const { contactId } = await $fetch('/api/contacts', {
+    const { contactId } = await http('/api/contacts', {
       baseURL: config.public.connectUrl,
       headers: apiKeyHeaders(orgSlug),
       method: 'PUT',

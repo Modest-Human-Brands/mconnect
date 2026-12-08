@@ -2,7 +2,7 @@ import { useRuntimeConfig } from 'nitro/runtime-config'
 import { useStorage } from 'nitro/storage'
 import { defineTask } from 'nitro/task'
 import { simpleParser } from 'mailparser'
-import { $fetch } from 'ofetch'
+import http from '#server/utils/http.ts'
 import type { ImapFlow } from 'imapflow'
 
 import apiKeyHeaders from '#server/utils/api-key.ts'
@@ -56,7 +56,7 @@ async function syncFolder(client: ImapFlow, folder: string, direction: Direction
         const messageId = parsed.messageId
 
         if (!messageId || !(await isRecorded(messageId))) {
-          await $fetch('/api/interaction/email/receive', {
+          await http('/api/interaction/email/receive', {
             baseURL,
             headers: apiKeyHeaders(orgSlug),
             method: 'POST',

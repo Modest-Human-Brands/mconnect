@@ -1,4 +1,4 @@
-import { $fetch } from 'ofetch'
+import http from '#server/utils/http.ts'
 import { z } from 'zod'
 import Component from './component.vue'
 import registerTemplate from '#server/utils/template-registry-email.ts'
@@ -162,7 +162,7 @@ registerTemplate({
   getAttachments: async (data: InternshipCompletionCertificatePayload) => {
     if (!data?.certificateUrl || data.certificateUrl === '#') return []
 
-    const fileBuffer = await $fetch(data.certificateUrl, {
+    const fileBuffer = await http(data.certificateUrl, {
       responseType: 'arrayBuffer',
     })
     return [
