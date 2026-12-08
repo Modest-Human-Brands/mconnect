@@ -3,7 +3,7 @@ import { defineEventHandler, HTTPError, readValidatedBody } from 'nitro/h3'
 import { z } from 'zod'
 import http from '#server/utils/http.ts'
 import apiKeyHeaders from '#server/utils/api-key.ts'
-import resolveOrgSlug from '#server/utils/resolve-org-slug.ts'
+import { getAuth } from '#server/utils/auth.ts'
 import notion from '#server/utils/notion.ts'
 import notionNormalizeId from '#server/utils/notion-normalize-id.ts'
 import type { NotionDB } from '~/server/types'
@@ -20,7 +20,7 @@ const bodySchema = z.object({
 
 export default defineEventHandler(async (event) => {
   try {
-    const orgSlug = resolveOrgSlug(event)
+    const { orgId } = getAuth(event)
     const { from, to, subject, text, html, direction, date } = await readValidatedBody(event, bodySchema)
 
     const config = useRuntimeConfig()
@@ -53,7 +53,7 @@ export default defineEventHandler(async (event) => {
 
     const { contactId } = await http('/api/contacts', {
       baseURL: config.public.connectUrl,
-      headers: apiKeyHeaders(orgSlug),
+      headers: apiKeyHeaders(orgId),
       method: 'PUT',
       body: {
         brand: 'Unknown',

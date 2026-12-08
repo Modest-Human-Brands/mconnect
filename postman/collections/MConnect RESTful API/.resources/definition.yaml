@@ -1,10 +1,48 @@
 $kind: collection
-description: ''
+description: |-
+  # MConnect API
+
+  ## Authentication
+
+  Every protected request sends three headers:
+
+  - `x-api-key`: the service's API key.
+  - `x-org-id`: the **Notion page ID of the organization** (32 hex characters, dashes optional). Not its slug.
+  - `x-user-id`: the **Notion page ID of the caller's Organization Member row** (the page in the organization's "Organization Members" relation, not the User page).
+
+  The server checks them in this order:
+
+  | Check | Status | `code` |
+  |---|---|---|
+  | Key missing or wrong | 401 | `unauthorized` |
+  | No key configured on the server | 503 | `not_configured` |
+  | `x-org-id` or `x-user-id` missing or not a Notion page ID | 400 | `required`, `invalid_format` |
+  | No organization with that page ID | 404 | `organization_not_found` |
+  | Member not in the organization, or not Verified or Active | 403 | `not_a_member` |
+
+  Every error has the same shape: `{ statusCode, statusMessage, message, data: { errors: [{ field, message, code }] } }`, where `field` names the header.
+
+  `GET /api/access` returns who the caller is, the same in every service:
+
+  ```json
+  {
+    "organization": { "id": "<org page ID>", "slug": "<org Id text>" },
+    "member": { "id": "<member page ID>", "userId": "<linked User page ID or null>", "name": "…", "role": "…" },
+    "role": "team | client"
+  }
+  ```
+
+  `role` is `team` when the member's Role is CEO, Managing Director, System or Marketing and Sales, otherwise `client`.
+
+  Machine-to-machine routes: `POST /api/interaction/email/receive` and `PUT /api/contacts` (the mail sync task and the receive routes) need `x-api-key` and `x-org-id` but no `x-user-id`. The SMS and WhatsApp receive webhooks also accept the webhook secret as `?secret=` and the organization's Notion page ID as `?org=`, for providers that cannot send headers. The LiveKit call status webhook is verified by its signed Authorization header and takes the organization's slug as `?org=`.
+
+  Variables: `org_id` is the organization's Notion page ID (Modest Human Brands here), `org_slug` its Id text, and `user_id` the page ID of one of its Organization Members: fill it in.
 variables:
   base_url: ''
   api_key: ''
-  org_id: modest-human-brands
-  user_id: 368ee3b0289a8066818fc6994958263e
+  org_id: 3d7ee3b0-289a-80d4-8f0e-c55b44df80a6
+  org_slug: modest-human-brands
+  user_id: ''
   vobiz_auth_id: ''
   vobiz_auth_token: ''
   livekit_api_key: ''

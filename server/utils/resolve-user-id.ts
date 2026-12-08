@@ -1,10 +1,9 @@
-import { HTTPError, type H3Event } from 'nitro/h3'
+import type { H3Event } from 'nitro/h3'
+import { authError, getAuth } from '#server/utils/auth.ts'
 
-/** The acting user's id (their Notion user page id) the API-key middleware read from `x-user-id`. */
+/** The Notion User page of the acting member (`x-user-id`), for `User` relations and the caller's phone number. */
 export default function (event: H3Event) {
-  const userId = (event.context.userId as string | undefined) ?? event.req.headers.get('x-user-id')?.trim()
-  if (!userId) {
-    throw new HTTPError({ statusCode: 400, statusMessage: 'x-user-id header is required' })
-  }
-  return userId
+  const { userPageId } = getAuth(event)
+  if (!userPageId) throw authError(403, 'Forbidden', 'x-user-id', 'This organization member is not linked to a User in Notion.', 'no_linked_user')
+  return userPageId
 }

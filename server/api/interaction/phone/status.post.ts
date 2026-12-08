@@ -6,6 +6,7 @@ import http from '#server/utils/http.ts'
 
 import { assertOrgSlug } from '#server/utils/email-accounts.ts'
 import apiKeyHeaders from '#server/utils/api-key.ts'
+import notionOrgId from '#server/utils/notion-org-id.ts'
 import notion from '#server/utils/notion.ts'
 import type { NotionDB, NotionUser } from '~/server/types'
 import notionQueryDb from '#server/utils/notion-query-db.ts'
@@ -61,7 +62,7 @@ export default defineEventHandler(async (event) => {
           status: string
         }>('/api/contacts', {
           baseURL: config.public.connectUrl,
-          headers: apiKeyHeaders(orgSlug),
+          headers: apiKeyHeaders(await notionOrgId(orgSlug)),
           method: 'PUT',
           body:
             direction === 'inbound-call'

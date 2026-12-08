@@ -6,6 +6,7 @@ import http from '#server/utils/http.ts'
 import type { ImapFlow } from 'imapflow'
 
 import apiKeyHeaders from '#server/utils/api-key.ts'
+import notionOrgId from '#server/utils/notion-org-id.ts'
 import { listEmailAccounts, listOrgSlugs, type EmailAccount } from '#server/utils/email-accounts.ts'
 import { findSentMailbox, openImapClient } from '#server/utils/email-connection.ts'
 import { isRecorded, markRecorded } from '#server/utils/email-ledger.ts'
@@ -58,7 +59,7 @@ async function syncFolder(client: ImapFlow, folder: string, direction: Direction
         if (!messageId || !(await isRecorded(messageId))) {
           await http('/api/interaction/email/receive', {
             baseURL,
-            headers: apiKeyHeaders(orgSlug),
+            headers: apiKeyHeaders(await notionOrgId(orgSlug)),
             method: 'POST',
             body: {
               from: parsed.from?.text ?? '',

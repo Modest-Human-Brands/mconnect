@@ -1,9 +1,9 @@
 import { useRuntimeConfig } from 'nitro/runtime-config'
 
 /**
- * Headers for the service calling its own protected API (see server/middleware/api-key.ts): the API key,
- * the organization the work is for, and the `system` identity in place of a user.
+ * Headers for the service calling its own protected `system` API (see server/middleware/auth.ts): the API key and
+ * the Notion page ID of the organization the work is for. There is no member.
  */
-export default function (orgSlug: string) {
-  return { 'x-api-key': useRuntimeConfig().private.apiKey as string, 'x-org-id': orgSlug, 'x-user-id': 'system' }
+export default function (orgId: string) {
+  return { 'x-api-key': useRuntimeConfig().private.apiKey as string, 'x-org-id': orgId }
 }
