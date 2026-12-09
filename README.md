@@ -103,9 +103,9 @@ PORT=3000
 NOTION_API_KEY=secret_your_notion_api_key
 
 # Public & Private Runtime Config
-NITRO_PUBLIC_CONNECT_URL=http://localhost:3000
-NITRO_PRIVATE_NOTION_DB_ID={"contact":"<id>","user":"<id>","email":"<id>","message":"<id>","call":"<id>","telemetry":"<id>"}
-NITRO_PRIVATE_API_KEY=<long-random-secret>
+NITRO_MCONNECT_PUBLIC_CONNECT_URL=http://localhost:3000
+NOTION_DB_ID={"contact":"<id>","user":"<id>","email":"<id>","message":"<id>","call":"<id>","telemetry":"<id>"}
+NITRO_MCONNECT_PRIVATE_API_KEY=<long-random-secret>
 
 # Versioning & Host Identifiers
 NITRO_APP_VERSION=0.5.16
@@ -139,9 +139,9 @@ bun run docker:start
 
 ---
 
-> **Authentication.** Every `/api/**` route requires an `x-api-key` header matching `NITRO_PRIVATE_API_KEY`, plus `x-org-id` (the organization's **Notion page ID**) and `x-user-id` (the **Notion page ID of the caller's Organization Member row**, not the User page), checked in order: key (401 when missing or wrong, 503 when the server has none), `x-org-id` and `x-user-id` present and Notion page IDs, 32 hex characters with dashes optional (400 `required` / `invalid_format`), the organization exists (404 `organization_not_found`), and the member is in its `Organization Members` relation with Status Verified or Active (403 `not_a_member`). Errors name the header in `data.errors[{ field, message, code }]`. Organizations and members are read from Notion and kept for 30 seconds. `GET /api/access` returns `{ organization: { id, slug }, member: { id, userId, name, role }, role }`, the same in every service. Records that relate to a User (sent messages, calls) use the User page the member links to; a member linked to none gets 403 `no_linked_user`. Machine-to-machine routes take no member: `POST /api/interaction/email/receive` and `PUT /api/contacts` need the key and `x-org-id` (the mail sync task looks the page ID up by slug, so `NOTION_DB_ID` needs an `organization` entry); the SMS/WhatsApp `receive` webhooks accept `?secret=` and `?org=<organization page ID>` in place of the headers. Exempt routes: `GET /api/health`, `/api/track/*` (opened by email clients), `POST /api/interaction/phone/status` (verified by the LiveKit signature), the OAuth callback `/api/email/accounts/oauth/:provider/callback`, and the SMS/WhatsApp template-preview WebSockets.
+> **Authentication.** Every `/api/**` route requires an `x-api-key` header matching `NITRO_MCONNECT_PRIVATE_API_KEY`, plus `x-org-id` (the organization's **Notion page ID**) and `x-user-id` (the **Notion page ID of the caller's Organization Member row**, not the User page), checked in order: key (401 when missing or wrong, 503 when the server has none), `x-org-id` and `x-user-id` present and Notion page IDs, 32 hex characters with dashes optional (400 `required` / `invalid_format`), the organization exists (404 `organization_not_found`), and the member is in its `Organization Members` relation with Status Verified or Active (403 `not_a_member`). Errors name the header in `data.errors[{ field, message, code }]`. Organizations and members are read from Notion and kept for 30 seconds. `GET /api/access` returns `{ organization: { id, slug }, member: { id, userId, name, role }, role }`, the same in every service. Records that relate to a User (sent messages, calls) use the User page the member links to; a member linked to none gets 403 `no_linked_user`. Machine-to-machine routes take no member: `POST /api/interaction/email/receive` and `PUT /api/contacts` need the key and `x-org-id` (the mail sync task looks the page ID up by slug, so `NOTION_DB_ID` needs an `organization` entry); the SMS/WhatsApp `receive` webhooks accept `?secret=` and `?org=<organization page ID>` in place of the headers. Exempt routes: `GET /api/health`, `/api/track/*` (opened by email clients), `POST /api/interaction/phone/status` (verified by the LiveKit signature), the OAuth callback `/api/email/accounts/oauth/:provider/callback`, and the SMS/WhatsApp template-preview WebSockets.
 >
-> Inbound SMS/WhatsApp webhooks (`POST /api/interaction/sms/receive`, `/whatsapp/receive`) also accept `?secret=<NITRO_PRIVATE_WEBHOOK_SECRET>` in the URL for providers that cannot send headers. The LiveKit webhook takes its organization from `?org=<slug>` (or `NITRO_PRIVATE_VOICE_ORG_SLUG`).
+> Inbound SMS/WhatsApp webhooks (`POST /api/interaction/sms/receive`, `/whatsapp/receive`) also accept `?secret=<NITRO_MCONNECT_PRIVATE_WEBHOOK_SECRET>` in the URL for providers that cannot send headers. The LiveKit webhook takes its organization from `?org=<slug>` (or `NITRO_MCONNECT_PRIVATE_VOICE_ORG_SLUG`).
 
 ## API Reference
 

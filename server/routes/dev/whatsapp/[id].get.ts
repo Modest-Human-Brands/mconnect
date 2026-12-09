@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { templateRegistry } from '#server/utils/template-registry-whatsapp.ts'
 
 import '#templates/text/whatsapp/QuotationV1/index.ts'
+import { BRAND_LOGO_URL } from '#server/utils/brand.ts'
 
 const pathParamsSchema = z.object({ id: z.string() })
 
@@ -82,7 +83,7 @@ export default defineEventHandler(async (event) => {
               
               <div class="bg-[#005e54] text-white pt-10 pb-3 px-4 flex items-center gap-3 z-10 shadow-md">
                 <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 font-bold overflow-hidden">
-                   <img src="https://modesthumanbrands.com/logo.svg" onerror="this.style.display='none'" />
+                   <img src="${BRAND_LOGO_URL}" onerror="this.style.display='none'" />
                 </div>
                 <div>
                    <div class="text-[15px] font-semi-bold leading-tight">Business Account</div>

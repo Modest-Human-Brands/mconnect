@@ -1,6 +1,7 @@
 import Component from './component.vue'
 import registerTemplate from '#server/utils/template-registry-email.ts'
 import { z } from 'zod'
+import { BRAND_LOGO_URL } from '#server/utils/brand.ts'
 
 export const shootContractSchema = z.object({
   recipient: z.object({
@@ -105,7 +106,7 @@ const placeholders: ShootContractPayload = {
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     branding: {
-      logo: 'https://modesthumanbrands.com/logo.svg',
+      logo: BRAND_LOGO_URL,
       color: {
         primary: '#111827',
         accent: '#5945EA',

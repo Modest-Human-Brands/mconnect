@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import registerSMSTemplate from '#server/utils/template-registry-sms.ts'
+import { BRAND_LOGO_URL } from '#server/utils/brand.ts'
 
 export const internshipCompletionCertificateSchema = z.object({
   recipient: z.object({
@@ -73,7 +74,7 @@ const placeholders: InternshipCompletionCertificatePayload = {
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     branding: {
-      logo: 'https://modesthumanbrands.com/logo.svg',
+      logo: BRAND_LOGO_URL,
       color: {
         primary: '#111827',
         accent: '#5945EA',

@@ -71,15 +71,6 @@ export default defineEventHandler(async () => {
           </div>`
       }
 
-      // if (props.Attachments?.files?.length) {
-      //   props.Attachments.files.forEach((file: any) => {
-      //     const fileUrl = file.type === 'external' ? file.external?.url : file.file?.url
-      //     if (fileUrl && /\.(jpeg|jpg|gif|png|webp)(\?.*)?$/i.test(fileUrl)) {
-      //       contentHtml = `<img src="${fileUrl}" style="width: 100%; border-radius: 8px; margin-bottom: 24px;" alt="Attachment" />` + contentHtml
-      //     }
-      //   })
-      // }
-
       messages.push({
         id: record.id,
         senderName,
