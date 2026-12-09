@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.5.20
+
+[compare changes](https://github.com/Modest-Human-Brands/mconnect/compare/v0.5.19...v0.5.20)
+
+### 🚀 Enhancements
+
+- Update environment configuration, enhance email templates with dynamic branding ([89091d4](https://github.com/Modest-Human-Brands/mconnect/commit/89091d4))
+- Add plugin to retrieve NOTION_DB_ID from environment at start-up ([155baca](https://github.com/Modest-Human-Brands/mconnect/commit/155baca))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v0.5.19
 
 [compare changes](https://github.com/Modest-Human-Brands/mconnect/compare/v0.5.17...v0.5.19)
